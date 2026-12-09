@@ -48,7 +48,7 @@ async function derivePasswordHash(password: string, salt: Uint8Array): Promise<s
     'raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits'],
   );
   const bits = await globalThis.crypto.subtle.deriveBits(
-    { name: 'PBKDF2', hash: 'SHA-256', salt, iterations: PBKDF2_ITERATIONS },
+    { name: 'PBKDF2', hash: 'SHA-256', salt: Uint8Array.from(salt).buffer, iterations: PBKDF2_ITERATIONS },
     passwordKey,
     256,
   );

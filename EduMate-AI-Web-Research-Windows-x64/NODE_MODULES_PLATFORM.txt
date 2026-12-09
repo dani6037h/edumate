@@ -1,1 +1,0 @@
-This bundle contains the complete Windows x64 node_modules tree from the matching package-lock.json. It is intended for Windows 10/11 x64. Do not copy this node_modules directory to Linux or macOS. On another platform, remove node_modules and run npm ci on that platform.

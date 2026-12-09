@@ -1,0 +1,982 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EduMate AI — Visual Direction Preview</title><style>
+@font-face{font-family:'EduMate UI';src:url('../public/fonts/edumate-ui-light.woff2') format('woff2'),url('../public/fonts/edumate-ui-light.woff') format('woff');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:'EduMate UI';src:url('../public/fonts/edumate-ui-regular.woff2') format('woff2'),url('../public/fonts/edumate-ui-regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'EduMate UI';src:url('../public/fonts/edumate-ui-medium.woff2') format('woff2'),url('../public/fonts/edumate-ui-medium.woff') format('woff');font-weight:500 600;font-style:normal;font-display:swap}
+@font-face{font-family:'EduMate UI';src:url('../public/fonts/edumate-ui-bold.woff2') format('woff2'),url('../public/fonts/edumate-ui-bold.woff') format('woff');font-weight:700 900;font-style:normal;font-display:swap}
+
+/*
+ * EduMate AI design system
+ * Primitive → semantic → component tokens.
+ * Visual direction informed by the Button UI explorations on Dribbble:
+ * consistent variants, explicit states, restrained depth and purposeful motion.
+ */
+:root {
+  color-scheme: light;
+  font-family: 'EduMate UI', ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Primitive tokens */
+  --primitive-indigo-50: #f0efff;
+  --primitive-indigo-100: #e4e1ff;
+  --primitive-indigo-500: #6b5cf0;
+  --primitive-indigo-600: #5b4ce3;
+  --primitive-indigo-700: #493bc7;
+  --primitive-slate-50: #f7f8fc;
+  --primitive-slate-100: #f0f2f8;
+  --primitive-slate-200: #e4e7f0;
+  --primitive-slate-400: #8992a8;
+  --primitive-slate-600: #59647a;
+  --primitive-slate-900: #1d2338;
+  --space-unit: 4px;
+
+  /* Semantic tokens */
+  --app-canvas: #f5f6fb;
+  --app-surface: #ffffff;
+  --app-surface-raised: #ffffff;
+  --app-surface-muted: #f0f2f8;
+  --app-text: #1d2338;
+  --app-text-muted: #647087;
+  --app-text-subtle: #929bb0;
+  --app-border: #e5e8f1;
+  --app-border-strong: #d7dce8;
+  --app-primary: var(--primitive-indigo-600);
+  --app-primary-hover: var(--primitive-indigo-700);
+  --app-primary-soft: var(--primitive-indigo-50);
+  --app-focus: rgba(91, 76, 227, 0.24);
+  --app-success: #138b72;
+  --app-warning: #bf7a18;
+  --app-danger: #d34456;
+
+  /* Component tokens */
+  --button-radius: 15px;
+  --button-height-sm: 40px;
+  --button-height-md: 46px;
+  --button-height-lg: 52px;
+  --button-height-icon: 44px;
+  --button-primary-fg: #ffffff;
+  --glass-blur: 16px;
+  --glass-surface: rgba(255, 255, 255, 0.48);
+  --glass-surface-strong: rgba(255, 255, 255, 0.66);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-shadow: 0 8px 22px rgba(45, 54, 100, 0.12), inset 0 1px 0 rgba(255,255,255,0.82);
+  --input-radius: 14px;
+  --card-radius: 20px;
+  --shadow-card: 0 1px 2px rgba(27, 35, 64, 0.025), 0 8px 26px rgba(27, 35, 64, 0.045);
+  --shadow-card-hover: 0 4px 10px rgba(27, 35, 64, 0.045), 0 16px 36px rgba(27, 35, 64, 0.075);
+  --shadow-button: 0 5px 12px rgba(73, 59, 199, 0.20), inset 0 1px 0 rgba(255,255,255,0.22);
+  --shadow-button-hover: 0 11px 26px rgba(73, 59, 199, 0.28), inset 0 1px 0 rgba(255,255,255,0.34);
+  --motion-fast: 140ms;
+  --motion-normal: 190ms;
+  --motion-ease: cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --app-canvas: #101525;
+  --app-surface: #171f33;
+  --app-surface-raised: #1b2540;
+  --app-surface-muted: #222d47;
+  --app-text: #f1f4ff;
+  --app-text-muted: #bdc7dc;
+  --app-text-subtle: #97a5c1;
+  --app-border: #34415d;
+  --app-border-strong: #465474;
+  --app-primary: #a49bff;
+  --app-primary-hover: #bbb5ff;
+  --app-primary-soft: #292b53;
+  --app-focus: rgba(164, 155, 255, 0.34);
+  --app-success: #57c5a5;
+  --app-warning: #f1bd62;
+  --app-danger: #ff8291;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.16), 0 10px 28px rgba(0, 0, 0, 0.16);
+  --shadow-card-hover: 0 6px 16px rgba(0, 0, 0, 0.20), 0 18px 38px rgba(0, 0, 0, 0.20);
+  --shadow-button: 0 5px 14px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255,255,255,0.16);
+  --shadow-button-hover: 0 11px 26px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255,255,255,0.22);
+  --glass-surface: rgba(26, 36, 61, 0.60);
+  --glass-surface-strong: rgba(34, 46, 75, 0.76);
+  --glass-border: rgba(213, 221, 255, 0.18);
+  --glass-shadow: 0 10px 26px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; min-height: 100%; font-size: 16px; scroll-behavior: smooth; }
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  direction: rtl;
+  color: var(--app-text);
+  background-color: var(--app-canvas);
+  background-image: radial-gradient(ellipse at 2% 0%, rgba(116, 105, 242, 0.075), transparent 34%),
+                    radial-gradient(ellipse at 100% 12%, rgba(60, 174, 178, 0.045), transparent 30%);
+  font-family: 'EduMate UI', ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.65;
+  -webkit-tap-highlight-color: transparent;
+}
+#root { min-height: 100vh; }
+button, input, select, textarea { font: inherit; }
+button { touch-action: manipulation; }
+button:not(:disabled), [role='button']:not([aria-disabled='true']) { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+::selection { color: #312e81; background: #e0e7ff; }
+
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 3px;
+}
+
+/* Existing Tailwind utility bridge: all pages consume the same semantic surfaces. */
+.bg-neutral-50 { background-color: var(--app-canvas); }
+.bg-white { background-color: var(--app-surface); }
+.border-neutral-100 { border-color: var(--app-border); }
+.border-neutral-200 { border-color: var(--app-border); }
+.border-neutral-300 { border-color: var(--app-border-strong); }
+.text-neutral-900, .text-neutral-800 { color: var(--app-text); }
+.text-neutral-700, .text-neutral-600 { color: #4d5870; }
+.text-neutral-500 { color: var(--app-text-muted); }
+.text-neutral-400 { color: var(--app-text-subtle); }
+.shadow-base, .shadow-sm { box-shadow: var(--shadow-card); }
+
+/* Page rhythm and card surfaces */
+h1, h2, h3 { text-wrap: pretty; }
+h1 { letter-spacing: -0.035em; line-height: 1.4; }
+main > .space-y-6, main > .mx-auto.max-w-6xl, main > .mx-auto.max-w-3xl {
+  animation: pageEnter 260ms var(--motion-ease) both;
+}
+.rounded-2xl.border.bg-white,
+.rounded-2xl.border.border-neutral-200.bg-white {
+  border-color: var(--app-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-card);
+}
+.rounded-3xl.border.bg-white {
+  border-color: var(--app-border);
+  border-radius: 26px;
+  box-shadow: var(--shadow-card);
+}
+article.rounded-2xl.border.bg-white,
+section.rounded-2xl.border.bg-white {
+  transition: border-color var(--motion-normal) var(--motion-ease), box-shadow var(--motion-normal) var(--motion-ease), background-color var(--motion-normal) var(--motion-ease);
+}
+
+/* Inputs share a consistent, accessible focus and invalid system. */
+input, textarea, select { accent-color: var(--app-primary); }
+input::placeholder, textarea::placeholder { opacity: 1; color: var(--app-text-subtle); }
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  border-color: var(--app-primary) !important;
+  box-shadow: 0 0 0 3px var(--app-focus) !important;
+  outline: none;
+}
+input[aria-invalid='true'], textarea[aria-invalid='true'], select[aria-invalid='true'] {
+  border-color: var(--app-danger) !important;
+}
+input[aria-invalid='true']:focus-visible, textarea[aria-invalid='true']:focus-visible, select[aria-invalid='true']:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-danger) 22%, transparent) !important;
+}
+
+/*
+ * Production button system.
+ * Inspiration: Dribbble Button States, Glassy Button, Glassmorphism Buttons,
+ * and Liquid Glass Buttons. Visual effects remain restrained and contrast-safe.
+ */
+.ui-button {
+  appearance: none;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.58rem;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid transparent;
+  border-radius: var(--button-radius);
+  font: inherit;
+  font-weight: 750;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    color var(--motion-fast) var(--motion-ease),
+    background-color var(--motion-fast) var(--motion-ease),
+    background-image var(--motion-normal) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-normal) var(--motion-ease),
+    transform var(--motion-fast) var(--motion-ease),
+    opacity var(--motion-fast) var(--motion-ease),
+    filter var(--motion-fast) var(--motion-ease);
+}
+.ui-button > .ui-button__content {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.58rem;
+  flex-wrap: wrap;
+  line-height: inherit;
+}
+.ui-button > .ui-button__content > svg { flex: 0 0 auto; }
+.ui-button--sm { min-height: var(--button-height-sm); padding: 0.55rem 0.9rem; font-size: 0.8125rem; }
+.ui-button--md { min-height: var(--button-height-md); padding: 0.68rem 1.12rem; font-size: 0.875rem; }
+.ui-button--lg { min-height: var(--button-height-lg); padding: 0.82rem 1.4rem; font-size: 0.9375rem; }
+.ui-button--icon { width: var(--button-height-icon); height: var(--button-height-icon); min-height: var(--button-height-icon); padding: 0; border-radius: 14px; flex: 0 0 auto; }
+
+/* Primary: colored liquid-glass treatment with a clear, readable label. */
+.ui-button--primary {
+  color: var(--button-primary-fg);
+  background: linear-gradient(132deg, rgba(125, 114, 255, 0.97) 0%, rgba(91, 76, 227, 0.94) 52%, rgba(69, 58, 190, 0.96) 100%);
+  border-color: rgba(255, 255, 255, 0.46);
+  box-shadow: var(--shadow-button), inset 0 -1px 0 rgba(24, 21, 94, 0.16);
+  -webkit-backdrop-filter: blur(12px) saturate(155%);
+  backdrop-filter: blur(12px) saturate(155%);
+}
+.ui-button--primary::before,
+.ui-button--glass::before {
+  content: '';
+  position: absolute;
+  inset: 1px 1px auto;
+  z-index: 1;
+  height: 48%;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.30), rgba(255,255,255,0.04));
+  opacity: 0.9;
+}
+.ui-button--primary::after,
+.ui-button--glass::after {
+  content: '';
+  position: absolute;
+  inset: -35% auto -35% -45%;
+  z-index: 1;
+  width: 42%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.34), transparent);
+  transform: translateX(-220%) skewX(-18deg);
+  transition: transform 620ms cubic-bezier(0.2, 0.65, 0.25, 1);
+}
+
+/* Glass variant: translucent frosted surface for secondary and utility actions. */
+.ui-button--glass {
+  color: var(--app-text);
+  background: linear-gradient(145deg, var(--glass-surface-strong), var(--glass-surface));
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(175%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(175%);
+}
+.ui-button--secondary {
+  color: var(--app-text);
+  background: linear-gradient(145deg, var(--glass-surface-strong), var(--app-surface-muted));
+  border-color: var(--app-border);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.58), 0 2px 6px rgba(37, 45, 80, 0.055);
+}
+.ui-button--outline {
+  color: var(--app-primary);
+  background: linear-gradient(145deg, var(--glass-surface-strong), var(--glass-surface));
+  border-color: color-mix(in srgb, var(--app-primary) 30%, var(--glass-border));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.56), 0 2px 7px rgba(37,45,80,0.05);
+  -webkit-backdrop-filter: blur(10px) saturate(145%);
+  backdrop-filter: blur(10px) saturate(145%);
+}
+.ui-button--ghost {
+  color: var(--app-text-muted);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.ui-button--danger {
+  color: #ffffff;
+  background: linear-gradient(135deg, #ed7180 0%, #d64e63 55%, #bd344e 100%);
+  border-color: rgba(255,255,255,0.34);
+  box-shadow: 0 5px 14px rgba(201,54,77,0.20), inset 0 1px 0 rgba(255,255,255,0.25);
+}
+.ui-button--link {
+  min-height: 36px;
+  padding: 0.35rem 0.45rem;
+  color: var(--app-primary);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--app-primary) 34%, transparent);
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-button:not(:disabled):not([aria-disabled='true']):hover { transform: translateY(-2px); }
+  .ui-button--primary:not(:disabled):hover {
+    background: linear-gradient(132deg, rgba(139, 130, 255, 0.99), rgba(104, 91, 242, 0.97) 52%, rgba(81, 69, 211, 0.99));
+    box-shadow: var(--shadow-button-hover), inset 0 1px 0 rgba(255,255,255,0.44);
+    filter: saturate(1.08);
+  }
+  .ui-button--glass:not(:disabled):hover {
+    background: linear-gradient(145deg, var(--glass-surface-strong), color-mix(in srgb, var(--glass-surface) 72%, var(--app-primary-soft)));
+    border-color: color-mix(in srgb, var(--app-primary) 34%, var(--glass-border));
+    box-shadow: 0 12px 28px rgba(62, 70, 130, 0.15), inset 0 1px 0 rgba(255,255,255,0.9);
+  }
+  .ui-button--primary:not(:disabled):hover::after,
+  .ui-button--glass:not(:disabled):hover::after { transform: translateX(430%) skewX(-18deg); }
+  .ui-button--secondary:not(:disabled):hover { background: var(--glass-surface-strong); border-color: var(--app-border-strong); }
+  .ui-button--outline:not(:disabled):hover { background: color-mix(in srgb, var(--glass-surface-strong) 72%, var(--app-primary-soft)); border-color: color-mix(in srgb, var(--app-primary) 55%, var(--app-border)); }
+  .ui-button--ghost:not(:disabled):hover { background: color-mix(in srgb, var(--glass-surface) 52%, var(--app-surface-muted)); color: var(--app-text); }
+  .ui-button--danger:not(:disabled):hover { background: linear-gradient(135deg, #f0808d, #dd566b); box-shadow: 0 9px 22px rgba(201,54,77,0.25), inset 0 1px 0 rgba(255,255,255,0.3); }
+  .ui-button--link:not(:disabled):hover { text-decoration-color: currentColor; }
+}
+.ui-button:not(:disabled):active,
+.ui-button[aria-pressed='true']:not(:disabled) { transform: translateY(0) scale(0.985); }
+.ui-button:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--app-surface), 0 0 0 5px color-mix(in srgb, var(--app-primary) 72%, transparent), var(--shadow-button);
+}
+.ui-button:disabled,
+.ui-button[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.56;
+  filter: saturate(0.55);
+  transform: none;
+  box-shadow: none;
+}
+.ui-button[aria-busy='true'] { cursor: progress; }
+.ui-button__spinner { width: 1rem; height: 1rem; flex: 0 0 auto; animation: spin 850ms linear infinite; }
+
+/* Native semantic buttons that need a content-rich shape use these shared surfaces. */
+.ui-glass-control {
+  appearance: none;
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  color: var(--app-text);
+  background: linear-gradient(145deg, var(--glass-surface-strong), var(--glass-surface));
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(155%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(155%);
+  transition: color var(--motion-fast) var(--motion-ease), background var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease), box-shadow var(--motion-normal) var(--motion-ease), transform var(--motion-fast) var(--motion-ease);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ui-glass-control:not(:disabled):hover { border-color: color-mix(in srgb, var(--app-primary) 36%, var(--glass-border)); box-shadow: 0 10px 24px rgba(58,65,123,0.14), inset 0 1px 0 rgba(255,255,255,0.82); transform: translateY(-1px); }
+}
+.ui-glass-control:not(:disabled):active { transform: scale(0.99); box-shadow: inset 0 2px 5px rgba(28,36,68,0.08), var(--glass-shadow); }
+.ui-glass-control:focus-visible { outline: 2px solid var(--app-primary); outline-offset: 3px; }
+.ui-glass-control:disabled { opacity: 0.56; cursor: not-allowed; }
+
+.ui-glass-tile { display: flex; width: 100%; min-height: 6.25rem; flex-direction: column; align-items: center; justify-content: center; gap: 0.65rem; padding: 0.9rem; text-align: center; font-weight: 700; }
+.ui-glass-tile > svg { color: var(--app-primary); filter: drop-shadow(0 3px 6px color-mix(in srgb, var(--app-primary) 22%, transparent)); }
+.ui-choice-button { display: flex; width: 100%; min-height: 3.5rem; align-items: center; gap: 0.8rem; padding: 0.85rem 1rem; text-align: right; font-weight: 600; }
+.ui-choice-button[aria-pressed='true'] { color: var(--app-primary); border-color: color-mix(in srgb, var(--app-primary) 60%, var(--glass-border)); background: linear-gradient(135deg, color-mix(in srgb, var(--app-primary-soft) 80%, white), var(--glass-surface-strong)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--app-primary) 15%, transparent), var(--glass-shadow); }
+.ui-nav-button { display: flex; min-width: 0; min-height: 2.8rem; flex: 1; align-items: center; gap: 0.6rem; padding: 0.55rem 0.7rem; border-radius: 12px; color: var(--app-text-muted); text-align: right; }
+.ui-nav-link { border-radius: 13px; transition: background var(--motion-normal) var(--motion-ease), border-color var(--motion-normal) var(--motion-ease), color var(--motion-fast) var(--motion-ease), transform var(--motion-fast) var(--motion-ease); }
+.ui-nav-link[aria-current='page'] { border-color: color-mix(in srgb, var(--app-primary) 28%, var(--glass-border)); background: linear-gradient(135deg, var(--glass-surface-strong), var(--app-primary-soft)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.64), 0 4px 12px rgba(58,65,123,0.07); }
+@media (hover: hover) and (pointer: fine) { .ui-nav-link:not([aria-current='page']):hover { background: var(--glass-surface); border-color: var(--glass-border); } }
+.ui-nav-button[aria-current='page'] { color: var(--app-primary); background: linear-gradient(135deg, var(--glass-surface-strong), var(--app-primary-soft)); border-color: color-mix(in srgb, var(--app-primary) 25%, var(--glass-border)); }
+.ui-prompt-chip { display: flex; min-height: 3rem; width: 100%; align-items: center; padding: 0.75rem 0.9rem; text-align: right; font-size: 0.875rem; font-weight: 600; }
+.ui-message-action { display: inline-flex; min-height: 2.5rem; align-items: center; gap: 0.4rem; padding: 0.45rem 0.7rem; border-radius: 10px; color: var(--app-text-muted); font-size: 0.75rem; font-weight: 650; }
+.ui-notification-item { display: flex; width: 100%; min-height: 4rem; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.25rem; padding: 0.8rem; text-align: right; }
+.ui-notification-item.is-unread { border-color: color-mix(in srgb, var(--app-primary) 38%, var(--glass-border)); background: linear-gradient(135deg, color-mix(in srgb, var(--app-primary-soft) 72%, var(--glass-surface-strong)), var(--glass-surface)); }
+.ui-theme-tile { display: flex; min-height: 7rem; flex-direction: column; align-items: center; justify-content: center; padding: 0.9rem; text-align: center; gap: 0.35rem; }
+.ui-theme-tile[aria-pressed='true'] { color: var(--app-primary); border-color: color-mix(in srgb, var(--app-primary) 60%, var(--glass-border)); background: linear-gradient(145deg, var(--app-primary-soft), var(--glass-surface-strong)); box-shadow: 0 0 0 2px var(--app-focus), var(--glass-shadow); }
+.ui-task-toggle { display: inline-flex; width: 44px; height: 44px; flex: 0 0 auto; align-items: center; justify-content: center; border-radius: 14px; color: var(--app-success); }
+.ui-task-toggle[aria-pressed='true'] { color: var(--app-success); background: rgba(19,139,114,0.12); border-color: rgba(19,139,114,0.32); }
+.ui-segmented-control { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.25rem; border: 1px solid var(--glass-border); border-radius: 15px; background: var(--glass-surface); box-shadow: inset 0 1px 0 rgba(255,255,255,0.36), 0 3px 10px rgba(37,45,80,0.045); -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(145%); backdrop-filter: blur(var(--glass-blur)) saturate(145%); }
+.ui-segmented-button { appearance: none; display: inline-flex; min-height: 2.65rem; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.45rem 0.9rem; border: 1px solid transparent; border-radius: 11px; color: var(--app-text-muted); background: transparent; font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: color var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease), background var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease), transform var(--motion-fast) var(--motion-ease); }
+.ui-segmented-button[aria-pressed='true'] { color: var(--app-primary); border-color: color-mix(in srgb, var(--app-primary) 24%, var(--glass-border)); background: linear-gradient(145deg, var(--glass-surface-strong), color-mix(in srgb, var(--app-primary-soft) 64%, var(--glass-surface))); box-shadow: 0 3px 9px rgba(40,50,90,0.10), inset 0 1px 0 rgba(255,255,255,0.78); }
+.ui-segmented-button:focus-visible { outline: 2px solid var(--app-primary); outline-offset: 3px; }
+.ui-segmented-button:not(:disabled):active { transform: scale(0.975); }
+.ui-segmented-button:disabled { opacity: 0.52; cursor: not-allowed; }
+@media (hover: hover) and (pointer: fine) { .ui-segmented-button:not(:disabled):hover { color: var(--app-primary); border-color: var(--glass-border); background: var(--glass-surface-strong); } }
+.ui-calendar-day { display: block; min-width: 0; width: 100%; min-height: 5rem; padding: 0.4rem; border: 1px solid var(--app-border); border-radius: 12px; background: var(--glass-surface); color: var(--app-text); text-align: right; }
+.ui-calendar-day[aria-pressed='true'] { border-color: var(--app-primary); background: linear-gradient(145deg, var(--app-primary-soft), var(--glass-surface-strong)); box-shadow: 0 0 0 1px var(--app-focus), var(--glass-shadow); }
+.ui-calendar-header-button { display: flex; width: 100%; min-height: 2.8rem; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem; padding: 0.25rem 0.5rem; border-radius: 11px; color: var(--app-text); text-align: right; }
+.ui-calendar-event { display: block; width: 100%; min-height: 3rem; padding: 0.55rem 0.65rem; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--app-primary) 22%, var(--glass-border)); background: color-mix(in srgb, var(--app-primary-soft) 70%, var(--glass-surface-strong)); color: var(--app-primary); text-align: right; }
+.ui-calendar-event.is-completed { border-color: rgba(19,139,114,0.28); background: rgba(19,139,114,0.11); color: var(--app-success); }
+.ui-color-swatch { width: 44px; height: 44px; border: 2px solid rgba(255,255,255,0.88); box-shadow: 0 2px 8px rgba(24,31,57,0.14), inset 0 1px 0 rgba(255,255,255,0.42); transition: transform var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease); }
+.ui-color-swatch[aria-pressed='true'] { transform: scale(1.08); box-shadow: 0 0 0 2px var(--app-surface), 0 0 0 4px var(--app-primary), 0 4px 12px rgba(24,31,57,0.18); }
+.ui-color-swatch:focus-visible { outline: 2px solid var(--app-primary); outline-offset: 5px; }
+.ui-switch { border: 1px solid var(--glass-border); background: var(--glass-surface); box-shadow: var(--glass-shadow); }
+.ui-switch__track { border: 1px solid rgba(90,100,130,0.14); box-shadow: inset 0 2px 4px rgba(20,30,55,0.10); }
+.ui-switch__thumb { box-shadow: 0 2px 7px rgba(16,24,44,0.22), inset 0 1px 0 rgba(255,255,255,0.7); }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ui-button--glass, .ui-button--outline, .ui-glass-control { background: var(--app-surface-raised); }
+}
+@media (min-width: 640px) { .ui-calendar-day { min-height: 7rem; padding: 0.5rem; } }
+@media (max-width: 640px) {
+  .ui-button--sm { min-height: 44px; }
+  .ui-button--md { min-height: 46px; }
+  .ui-calendar-day { min-height: 4.5rem; padding: 0.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-button, .ui-button::before, .ui-button::after, .ui-glass-control, .ui-color-swatch {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Dark-mode bridge for the current utility-based screens. */
+:root[data-theme='dark'] body { background-color: var(--app-canvas); color: var(--app-text); }
+:root[data-theme='dark'] .bg-white { background-color: var(--app-surface) !important; }
+:root[data-theme='dark'] .bg-neutral-50,
+:root[data-theme='dark'] .bg-neutral-100 { background-color: var(--app-surface-muted) !important; }
+:root[data-theme='dark'] .bg-neutral-200 { background-color: #2a3650 !important; }
+:root[data-theme='dark'] .text-neutral-900,
+:root[data-theme='dark'] .text-neutral-800 { color: var(--app-text) !important; }
+:root[data-theme='dark'] .text-neutral-700,
+:root[data-theme='dark'] .text-neutral-600 { color: #d6deed !important; }
+:root[data-theme='dark'] .text-neutral-500 { color: var(--app-text-muted) !important; }
+:root[data-theme='dark'] .text-neutral-400 { color: var(--app-text-subtle) !important; }
+:root[data-theme='dark'] .border-neutral-100,
+:root[data-theme='dark'] .border-neutral-200,
+:root[data-theme='dark'] .border-neutral-300 { border-color: var(--app-border) !important; }
+:root[data-theme='dark'] .bg-primary-50 { background-color: #292b53 !important; }
+:root[data-theme='dark'] .bg-primary-100 { background-color: #343668 !important; }
+:root[data-theme='dark'] .text-primary-700,
+:root[data-theme='dark'] .text-primary-600 { color: #c8c3ff !important; }
+:root[data-theme='dark'] input,
+:root[data-theme='dark'] textarea,
+:root[data-theme='dark'] select { color: var(--app-text); background-color: #172238; border-color: var(--app-border); }
+:root[data-theme='dark'] input::placeholder,
+:root[data-theme='dark'] textarea::placeholder { color: #8998b3; }
+:root[data-theme='dark'] .shadow-sm,
+:root[data-theme='dark'] .shadow-base,
+:root[data-theme='dark'] .shadow-md { box-shadow: var(--shadow-card); }
+:root[data-theme='dark'] .bg-primary-50 .text-primary-700 { color: #d5d3ff !important; }
+:root[data-theme='dark'] .ui-button--primary { color: #fff; }
+:root[data-theme='dark'] .ui-button--outline { color: #c8c3ff; }
+:root[data-theme='dark'] .ui-button--secondary { color: var(--app-text); border-color: var(--app-border); }
+
+/* Motion */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pageEnter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.animate-spin { animation: spin 0.9s linear infinite; }
+.animate-fade-in { animation: fadeIn 180ms ease-out both; }
+.animate-slide-in { animation: slideIn 220ms ease-out both; }
+
+@media (hover: hover) and (pointer: fine) {
+  .rounded-2xl.border.bg-white:hover { border-color: color-mix(in srgb, var(--app-primary) 18%, var(--app-border)); }
+}
+@media (max-width: 640px) {
+  html { font-size: 16px; }
+  .page-content { padding-inline: 1rem; }
+  .ui-button--md { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Semantic utility overrides for icon-only destructive actions. */
+.ui-button--ghost.text-red-600 { color: #dc2626; }
+.ui-button--ghost.text-red-500 { color: #ef4444; }
+.ui-button--ghost.text-red-600:not(:disabled):hover,
+.ui-button--ghost.text-red-500:not(:disabled):hover {
+  color: #b91c1c;
+  background: #fef2f2;
+}
+:root[data-theme='dark'] .ui-button--ghost.text-red-600:not(:disabled):hover,
+:root[data-theme='dark'] .ui-button--ghost.text-red-500:not(:disabled):hover {
+  color: #ff9aa6;
+  background: rgba(211, 68, 86, 0.14);
+}
+.ui-field__label { color: var(--app-text); }
+.ui-button--icon > .ui-button__content { gap: 0; flex-wrap: nowrap; }
+.ui-field-control { border-color: var(--app-border-strong); border-radius: var(--input-radius); }
+.ui-field-control:hover:not(:disabled) { border-color: color-mix(in srgb, var(--app-text-muted) 50%, var(--app-border)); }
+.ui-field-control:focus { border-color: var(--app-primary) !important; box-shadow: 0 0 0 3px var(--app-focus) !important; }
+.ui-field-control:disabled { opacity: 0.62; cursor: not-allowed; }
+.ui-field__select select { padding-inline-start: 2.5rem; }
+:root[data-theme='dark'] .ui-field-control { color: var(--app-text); background: #172238; }
+
+/* The few hand-authored buttons outside the shared Button component still receive
+   consistent pressed/focus feedback without overriding their local visual variants. */
+button:not(.ui-button):not(:disabled) {
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: var(--motion-ease);
+}
+button:not(.ui-button):not(:disabled):active { transform: scale(0.985); }
+button:not(.ui-button):focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 3px;
+}
+
+/* Semantic status colors stay readable in dark mode across cards, badges and alerts. */
+:root[data-theme='dark'] :is([class~='bg-teal-50'], [class~='bg-teal-100'], [class~='bg-teal-50/40']) { background-color: rgba(31, 150, 124, 0.18) !important; }
+:root[data-theme='dark'] :is([class~='text-teal-700'], [class~='text-teal-800'], [class~='text-teal-900']) { color: #83dfc4 !important; }
+:root[data-theme='dark'] :is([class~='bg-amber-50'], [class~='bg-amber-100'], [class~='bg-amber-50/50']) { background-color: rgba(194, 133, 35, 0.18) !important; }
+:root[data-theme='dark'] :is([class~='text-amber-700'], [class~='text-amber-800'], [class~='text-amber-900']) { color: #f5ca7a !important; }
+:root[data-theme='dark'] :is([class~='bg-red-50'], [class~='bg-red-100'], [class~='bg-red-200']) { background-color: rgba(205, 70, 91, 0.18) !important; }
+:root[data-theme='dark'] :is([class~='text-red-600'], [class~='text-red-700'], [class~='text-red-800'], [class~='text-red-900']) { color: #ff9aa6 !important; }
+:root[data-theme='dark'] :is([class~='bg-blue-50'], [class~='bg-blue-100']) { background-color: rgba(65, 130, 205, 0.18) !important; }
+:root[data-theme='dark'] :is([class~='text-blue-700'], [class~='text-blue-800'], [class~='text-blue-900']) { color: #91c6ff !important; }
+:root[data-theme='dark'] :is([class~='bg-orange-50'], [class~='bg-orange-100']) { background-color: rgba(204, 112, 43, 0.18) !important; }
+:root[data-theme='dark'] :is([class~='text-orange-700'], [class~='text-orange-800'], [class~='text-orange-900']) { color: #ffb47d !important; }
+:root[data-theme='dark'] :is([class~='bg-violet-50'], [class~='bg-violet-100']) { background-color: rgba(128, 93, 215, 0.2) !important; }
+:root[data-theme='dark'] :is([class~='text-violet-700'], [class~='text-violet-800'], [class~='text-violet-900']) { color: #c4b5fd !important; }
+:root[data-theme='dark'] :is([class~='bg-sky-50'], [class~='bg-sky-100']) { background-color: rgba(52, 144, 187, 0.18) !important; }
+:root[data-theme='dark'] :is([class~='text-sky-700'], [class~='text-sky-800'], [class~='text-sky-900']) { color: #8ed8f5 !important; }
+:root[data-theme='dark'] :is([class~='bg-primary-50/70'], [class~='bg-neutral-50/70'], [class~='bg-neutral-50/50']) { background-color: var(--app-surface-muted) !important; }
+:root[data-theme='dark'] [class~='bg-white/90'] { background-color: rgba(23, 31, 51, 0.92) !important; }
+:root[data-theme='dark'] :is([class~='border-primary-100'], [class~='border-red-200'], [class~='border-amber-200'], [class~='border-teal-100'], [class~='border-blue-100']) { border-color: var(--app-border) !important; }
+:root[data-theme='dark'] .divide-neutral-100 > :not(:last-child) { border-color: var(--app-border) !important; }
+:root[data-theme='dark'] .text-primary-800 { color: #d3d0ff !important; }
+:root[data-theme='dark'] .bg-primary-100 .text-primary-700 { color: #dedcff !important; }
+:root[data-theme='dark'] .ui-button--ghost.text-red-600:not(:disabled):hover { background-color: rgba(205, 70, 91, 0.2) !important; }
+
+/* Destructive glass icon actions retain a clear danger cue in both themes. */
+.ui-button--glass.text-red-600, .ui-button--glass.text-red-500 { color: #dc465b; }
+@media (hover: hover) and (pointer: fine) { .ui-button--glass.text-red-600:not(:disabled):hover, .ui-button--glass.text-red-500:not(:disabled):hover { color: #b91c1c; border-color: rgba(211,68,86,0.34); background: linear-gradient(145deg, rgba(255,235,238,0.82), var(--glass-surface)); } }
+:root[data-theme='dark'] .ui-button--glass.text-red-600, :root[data-theme='dark'] .ui-button--glass.text-red-500 { color: #ff9aa6; }
+@media (hover: hover) and (pointer: fine) { :root[data-theme='dark'] .ui-button--glass.text-red-600:not(:disabled):hover, :root[data-theme='dark'] .ui-button--glass.text-red-500:not(:disabled):hover { color: #ffc0c7; background: linear-gradient(145deg, rgba(130,43,61,0.42), var(--glass-surface)); } }
+
+/* Password visibility control is intentionally overlaid on the input. */
+.ui-button.ui-password-toggle { position: absolute; left: 0.25rem; top: 1.875rem; z-index: 4; }
+
+/* --------------------------------------------------------------------------
+   EduMate AI 2026 visual direction update
+   Applied from the supplied art direction:
+   - Buttons: vibrant liquid-glass, glossy highlights, dimensional color.
+   - Navigation: muted frosted glass, portrait-first, quiet hierarchy.
+   - AI chat: dark frosted-glass workspace with subtle luminous edges.
+   - Authentication: transparent frosted panel over smooth gradients.
+   - Theme toggle: monochrome glass switch with restrained ambient light.
+   -------------------------------------------------------------------------- */
+
+/* Liquid-glass action language — richer chroma, controlled contrast and depth. */
+:root {
+  --liquid-violet: #7868ff;
+  --liquid-blue: #4a9cff;
+  --liquid-cyan: #45d6dc;
+  --liquid-coral: #ff8b79;
+  --liquid-amber: #ffc96d;
+  --liquid-prism-shadow: 0 12px 30px rgba(79, 83, 190, 0.18), 0 3px 8px rgba(41, 52, 112, 0.10);
+}
+
+.ui-button {
+  border-radius: 16px;
+  letter-spacing: -0.012em;
+  transform: translateZ(0);
+}
+.ui-button--primary {
+  color: #fff;
+  border-color: rgba(255,255,255,0.52);
+  background:
+    radial-gradient(120% 150% at 8% 0%, rgba(255,255,255,0.35), transparent 46%),
+    radial-gradient(85% 140% at 100% 100%, rgba(52,220,225,0.34), transparent 56%),
+    linear-gradient(128deg, #8274ff 0%, #6355ed 48%, #3b63d9 100%);
+  box-shadow: var(--liquid-prism-shadow), inset 0 1px 0 rgba(255,255,255,0.52), inset 0 -2px 0 rgba(35,38,122,0.18);
+  text-shadow: 0 1px 1px rgba(35,37,110,0.24);
+}
+.ui-button--primary::before {
+  inset: 1px 1px auto;
+  height: 58%;
+  opacity: 0.88;
+  background: linear-gradient(180deg, rgba(255,255,255,0.36), rgba(255,255,255,0.035));
+}
+.ui-button--primary::after {
+  width: 52%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.48), rgba(113,233,255,0.16), transparent);
+}
+.ui-button--glass {
+  border-color: rgba(255,255,255,0.74);
+  background:
+    radial-gradient(110% 150% at 0% 0%, rgba(124,111,255,0.15), transparent 48%),
+    radial-gradient(105% 140% at 100% 100%, rgba(47,190,213,0.13), transparent 52%),
+    linear-gradient(145deg, rgba(255,255,255,0.78), rgba(239,243,255,0.42));
+  box-shadow: 0 9px 22px rgba(61,74,145,0.12), inset 0 1px 0 rgba(255,255,255,0.94), inset 0 -1px 0 rgba(91,103,158,0.08);
+  -webkit-backdrop-filter: blur(20px) saturate(185%);
+  backdrop-filter: blur(20px) saturate(185%);
+}
+.ui-button--secondary,
+.ui-button--outline {
+  background:
+    radial-gradient(100% 130% at 0% 0%, rgba(107,99,235,0.10), transparent 56%),
+    linear-gradient(145deg, rgba(255,255,255,0.88), rgba(239,243,255,0.66));
+  box-shadow: 0 6px 16px rgba(56,65,123,0.08), inset 0 1px 0 rgba(255,255,255,0.9);
+}
+.ui-button--danger {
+  background:
+    radial-gradient(100% 120% at 8% 0%, rgba(255,255,255,0.34), transparent 48%),
+    linear-gradient(130deg, #ff8792, #ed536d 58%, #d93862);
+  box-shadow: 0 10px 24px rgba(210,58,98,0.22), inset 0 1px 0 rgba(255,255,255,0.48);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ui-button--primary:not(:disabled):hover {
+    background:
+      radial-gradient(120% 150% at 8% 0%, rgba(255,255,255,0.42), transparent 46%),
+      radial-gradient(85% 140% at 100% 100%, rgba(52,220,225,0.4), transparent 56%),
+      linear-gradient(128deg, #9185ff 0%, #6f63f5 48%, #4774e8 100%);
+    box-shadow: 0 16px 34px rgba(79,83,190,0.25), 0 0 0 4px rgba(124,111,255,0.09), inset 0 1px 0 rgba(255,255,255,0.62);
+  }
+  .ui-button--glass:not(:disabled):hover {
+    background:
+      radial-gradient(110% 150% at 0% 0%, rgba(124,111,255,0.22), transparent 50%),
+      radial-gradient(105% 140% at 100% 100%, rgba(47,190,213,0.20), transparent 52%),
+      linear-gradient(145deg, rgba(255,255,255,0.92), rgba(237,242,255,0.7));
+    box-shadow: 0 14px 28px rgba(61,74,145,0.17), inset 0 1px 0 #fff, 0 0 0 3px rgba(112,105,242,0.06);
+  }
+}
+:root[data-theme='dark'] .ui-button--glass {
+  background:
+    radial-gradient(110% 150% at 0% 0%, rgba(134,122,255,0.20), transparent 50%),
+    radial-gradient(105% 140% at 100% 100%, rgba(40,190,207,0.14), transparent 52%),
+    linear-gradient(145deg, rgba(51,62,93,0.82), rgba(25,34,57,0.72));
+  border-color: rgba(210,221,255,0.26);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.18);
+}
+:root[data-theme='dark'] .ui-button--secondary,
+:root[data-theme='dark'] .ui-button--outline {
+  background: linear-gradient(145deg, rgba(48,60,91,0.9), rgba(26,36,60,0.84));
+  border-color: rgba(199,210,255,0.24);
+}
+:root[data-theme='dark'] .ui-button--primary {
+  background: linear-gradient(128deg, #8177ff 0%, #6559ed 48%, #3d76d6 100%);
+  box-shadow: 0 12px 28px rgba(70,73,186,0.32), inset 0 1px 0 rgba(255,255,255,0.35);
+}
+
+/* Muted, vertical frosted-glass navigation (desktop rail and mobile top bar). */
+.ui-navbar {
+  color: #344052;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(255,255,255,0.72), transparent 56%),
+    linear-gradient(155deg, rgba(247,249,252,0.88), rgba(228,234,243,0.82));
+  border-color: rgba(255,255,255,0.72);
+  box-shadow: 12px 0 38px rgba(47,60,83,0.075), inset -1px 0 0 rgba(255,255,255,0.84);
+  -webkit-backdrop-filter: blur(24px) saturate(125%);
+  backdrop-filter: blur(24px) saturate(125%);
+}
+.ui-navbar--sidebar { border-left: 1px solid rgba(255,255,255,0.78); }
+.ui-navbar__header { border-bottom: 1px solid rgba(133,148,171,0.16); }
+.ui-navbar__brand-mark {
+  background: linear-gradient(145deg, #68758a, #46556c);
+  box-shadow: 0 7px 18px rgba(61,75,98,0.19), inset 0 1px 0 rgba(255,255,255,0.38);
+}
+.ui-navbar__brand-title { color: #263347; }
+.ui-navbar__brand-caption, .ui-navbar__eyebrow { color: #7d899a; }
+.ui-navbar__footer { border-color: rgba(133,148,171,0.19); }
+.ui-navbar__account {
+  border: 1px solid rgba(255,255,255,0.72);
+  background: linear-gradient(145deg, rgba(255,255,255,0.68), rgba(226,233,243,0.56));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.86), 0 5px 16px rgba(52,65,88,0.055);
+}
+.ui-navbar__avatar { color: #46556c; background: linear-gradient(145deg, #dce3ed, #c4cfdd); }
+.ui-navbar__account-name { color: #344052; }
+.ui-navbar__account-meta { color: #788598; }
+.ui-navbar .ui-nav-link { color: #657286; border-color: transparent; }
+.ui-navbar .ui-nav-link svg { color: #8995a7; }
+.ui-navbar .ui-nav-link[aria-current='page'] {
+  color: #344052;
+  border-color: rgba(255,255,255,0.9);
+  background: linear-gradient(145deg, rgba(255,255,255,0.86), rgba(222,229,240,0.68));
+  box-shadow: 0 6px 16px rgba(53,66,93,0.075), inset 0 1px 0 #fff;
+}
+.ui-navbar .ui-nav-link[aria-current='page'] svg { color: #586780; }
+@media (hover: hover) and (pointer: fine) {
+  .ui-navbar .ui-nav-link:not([aria-current='page']):hover {
+    color: #344052;
+    border-color: rgba(255,255,255,0.72);
+    background: rgba(255,255,255,0.48);
+  }
+}
+.ui-navbar--mobile {
+  background: linear-gradient(135deg, rgba(245,248,252,0.88), rgba(226,233,242,0.78));
+  border-bottom: 1px solid rgba(255,255,255,0.82);
+  box-shadow: 0 8px 26px rgba(48,62,87,0.075), inset 0 1px 0 rgba(255,255,255,0.92);
+}
+:root[data-theme='dark'] .ui-navbar {
+  color: #dce3ef;
+  background: linear-gradient(155deg, rgba(31,42,62,0.94), rgba(22,31,49,0.92));
+  border-color: rgba(202,214,238,0.13);
+  box-shadow: 12px 0 38px rgba(0,0,0,0.20), inset -1px 0 0 rgba(255,255,255,0.045);
+}
+:root[data-theme='dark'] .ui-navbar__header,
+:root[data-theme='dark'] .ui-navbar__footer { border-color: rgba(202,214,238,0.12); }
+:root[data-theme='dark'] .ui-navbar__brand-mark { background: linear-gradient(145deg, #68758a, #3e4b62); }
+:root[data-theme='dark'] .ui-navbar__brand-title,
+:root[data-theme='dark'] .ui-navbar__account-name { color: #e8edf7; }
+:root[data-theme='dark'] .ui-navbar__brand-caption,
+:root[data-theme='dark'] .ui-navbar__eyebrow,
+:root[data-theme='dark'] .ui-navbar__account-meta { color: #9eabc0; }
+:root[data-theme='dark'] .ui-navbar__account { background: rgba(255,255,255,0.045); border-color: rgba(210,220,240,0.13); box-shadow: inset 0 1px 0 rgba(255,255,255,0.055); }
+:root[data-theme='dark'] .ui-navbar__avatar { color: #e0e6f4; background: linear-gradient(145deg, #48566e, #303d55); }
+:root[data-theme='dark'] .ui-navbar .ui-nav-link { color: #aab6c9; }
+:root[data-theme='dark'] .ui-navbar .ui-nav-link svg { color: #8d9bb2; }
+:root[data-theme='dark'] .ui-navbar .ui-nav-link[aria-current='page'] { color: #f0f3fa; border-color: rgba(221,230,248,0.16); background: linear-gradient(145deg, rgba(90,104,130,0.36), rgba(49,62,86,0.46)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 7px 18px rgba(0,0,0,0.12); }
+:root[data-theme='dark'] .ui-navbar--mobile { background: linear-gradient(135deg, rgba(31,42,62,0.94), rgba(22,31,49,0.9)); border-color: rgba(202,214,238,0.13); }
+
+/* Dark, inviting AI workspace — glass surfaces float above a soft color haze. */
+.ai-shell {
+  --ai-bg: #0c1220;
+  --ai-panel: rgba(20,29,47,0.78);
+  --ai-panel-strong: rgba(26,37,59,0.88);
+  --ai-glass: rgba(255,255,255,0.055);
+  --ai-glass-strong: rgba(255,255,255,0.085);
+  --ai-border: rgba(205,219,255,0.13);
+  --ai-text: #eef2ff;
+  --ai-muted: #a3afc5;
+  --ai-subtle: #8290a9;
+  --ai-violet: #a69bff;
+  --ai-cyan: #77d9e7;
+  position: relative;
+  isolation: isolate;
+  color: var(--ai-text);
+  background:
+    radial-gradient(ellipse at 78% 6%, rgba(89,83,184,0.21), transparent 33%),
+    radial-gradient(ellipse at 18% 82%, rgba(35,119,147,0.15), transparent 34%),
+    linear-gradient(145deg, #111a2b 0%, #0c1423 46%, #111527 100%);
+}
+.ai-shell::before, .ai-shell::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 999px;
+  filter: blur(2px);
+}
+.ai-shell::before { width: 24rem; height: 24rem; top: -13rem; left: 24%; background: radial-gradient(circle, rgba(112,98,238,0.13), transparent 69%); }
+.ai-shell::after { width: 27rem; height: 27rem; right: -14rem; bottom: -16rem; background: radial-gradient(circle, rgba(42,185,196,0.10), transparent 70%); }
+.ai-history {
+  color: var(--ai-text);
+  background: linear-gradient(180deg, rgba(18,27,44,0.94), rgba(14,22,37,0.88));
+  border-left: 1px solid var(--ai-border);
+  box-shadow: -16px 0 44px rgba(0,0,0,0.14), inset 1px 0 0 rgba(255,255,255,0.035);
+  -webkit-backdrop-filter: blur(28px) saturate(135%);
+  backdrop-filter: blur(28px) saturate(135%);
+}
+.ai-history__top { border-color: var(--ai-border); }
+.ai-history__item { border-color: transparent; color: var(--ai-muted); transition: background 180ms ease, border-color 180ms ease, transform 180ms ease; }
+.ai-history__item.is-active { color: #f1f0ff; border-color: rgba(166,155,255,0.24); background: linear-gradient(135deg, rgba(117,104,220,0.21), rgba(71,119,155,0.13)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 8px 20px rgba(0,0,0,0.12); }
+.ai-history__item .ui-button--glass { background: rgba(255,255,255,0.055); border-color: rgba(215,225,255,0.10); color: #ff9cae; box-shadow: none; }
+.ai-chat-panel { min-height: 0; background: transparent; }
+.ai-topbar {
+  position: relative;
+  z-index: 2;
+  color: var(--ai-text);
+  border-bottom: 1px solid var(--ai-border);
+  background: linear-gradient(110deg, rgba(23,34,56,0.82), rgba(18,28,47,0.68));
+  box-shadow: 0 10px 34px rgba(0,0,0,0.10), inset 0 1px 0 rgba(255,255,255,0.045);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(140%);
+}
+.ai-topbar__mark { color: #d7d2ff; border: 1px solid rgba(177,168,255,0.23); background: linear-gradient(145deg, rgba(133,121,255,0.22), rgba(60,153,181,0.14)); box-shadow: 0 0 24px rgba(129,116,255,0.12), inset 0 1px 0 rgba(255,255,255,0.12); }
+.ai-topbar__title h1 { color: #f3f5ff; }
+.ai-topbar__title p { color: var(--ai-muted); }
+.ai-demo-badge { color: #f0d7a3; border: 1px solid rgba(244,197,117,0.18); background: rgba(178,126,49,0.13); }
+.ai-demo-notice { color: #e8d4a9; border-bottom: 1px solid rgba(226,185,112,0.16); background: linear-gradient(100deg, rgba(111,79,35,0.20), rgba(70,59,48,0.12)); }
+.ai-messages { position: relative; scrollbar-color: rgba(152,165,197,0.28) transparent; scrollbar-width: thin; }
+.ai-empty-state__orb {
+  color: #e1ddff;
+  border: 1px solid rgba(188,179,255,0.25);
+  background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.24), transparent 42%), linear-gradient(145deg, rgba(126,111,255,0.29), rgba(48,164,185,0.17));
+  box-shadow: 0 12px 34px rgba(84,79,190,0.2), 0 0 35px rgba(127,114,255,0.14), inset 0 1px 0 rgba(255,255,255,0.19);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.ai-empty-state__title { color: #f0f3ff; }
+.ai-empty-state__copy { color: #a6b2c8; }
+.ai-prompt-chip { color: #dce5f6; border-color: rgba(211,224,255,0.14); background: linear-gradient(145deg, rgba(255,255,255,0.075), rgba(255,255,255,0.035)); box-shadow: 0 8px 22px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.08); }
+.ai-shell .ai-prompt-chip:hover { color: #fff; border-color: rgba(166,155,255,0.35); background: linear-gradient(145deg, rgba(119,107,225,0.22), rgba(46,153,171,0.13)); }
+.ai-message__avatar { border: 1px solid rgba(221,229,255,0.13); box-shadow: 0 6px 17px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.10); }
+.ai-message__avatar--user { color: #e7e4ff; background: linear-gradient(145deg, rgba(129,116,255,0.32), rgba(86,91,173,0.22)); }
+.ai-message__avatar--assistant { color: #a4e7ef; background: linear-gradient(145deg, rgba(58,171,184,0.22), rgba(106,106,195,0.20)); }
+.ai-message__bubble { border: 1px solid var(--ai-border); -webkit-backdrop-filter: blur(20px) saturate(135%); backdrop-filter: blur(20px) saturate(135%); }
+.ai-message__bubble--user {
+  color: #fff;
+  border-color: rgba(174,167,255,0.30);
+  background: radial-gradient(130% 120% at 100% 0%, rgba(255,255,255,0.19), transparent 46%), linear-gradient(135deg, rgba(111,98,226,0.88), rgba(62,107,174,0.85));
+  box-shadow: 0 9px 24px rgba(52,62,154,0.22), inset 0 1px 0 rgba(255,255,255,0.20);
+}
+.ai-message__bubble--assistant {
+  color: #e4eaf6;
+  border-color: rgba(203,218,247,0.13);
+  background: linear-gradient(145deg, rgba(34,47,72,0.83), rgba(22,34,55,0.78));
+  box-shadow: 0 10px 28px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.075);
+}
+.ai-message__meta { color: #8492aa; }
+.ai-message__meta .ui-button--glass { min-height: 34px; color: #bdc9df; border-color: rgba(208,220,248,0.13); background: rgba(255,255,255,0.055); box-shadow: none; }
+.ai-typing__bubble { color: #c3cbde; border: 1px solid var(--ai-border); background: rgba(31,44,68,0.78); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+.ai-composer {
+  position: relative;
+  z-index: 3;
+  border-top: 1px solid var(--ai-border);
+  background: linear-gradient(180deg, rgba(15,24,41,0.80), rgba(12,19,33,0.96));
+  box-shadow: 0 -12px 34px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.04);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  backdrop-filter: blur(28px) saturate(140%);
+}
+.ai-composer__inner { padding: 0.45rem; border: 1px solid rgba(205,220,255,0.16); border-radius: 20px; background: linear-gradient(145deg, rgba(42,56,83,0.72), rgba(24,36,59,0.78)); box-shadow: 0 12px 30px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.10); }
+.ai-composer .ui-field-control { color: #eff3ff !important; border: 1px solid transparent !important; background: transparent !important; box-shadow: none !important; }
+.ai-composer .ui-field-control::placeholder { color: #91a0b9 !important; }
+.ai-composer .ui-field-control:focus { border-color: rgba(174,164,255,0.23) !important; box-shadow: 0 0 0 3px rgba(140,127,255,0.12) !important; }
+.ai-composer .ui-button--primary { width: 48px; height: 48px; min-height: 48px; border-radius: 15px; }
+.ai-composer__hint { color: #78869f; }
+.ai-shell .ui-button--glass { color: #e2e8f7; border-color: rgba(205,220,255,0.16); background: linear-gradient(145deg, rgba(255,255,255,0.09), rgba(255,255,255,0.045)); box-shadow: 0 7px 18px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.10); }
+.ai-shell .ui-button--outline { color: #d8d8ff; border-color: rgba(174,164,255,0.25); background: linear-gradient(145deg, rgba(135,124,255,0.13), rgba(255,255,255,0.035)); }
+.ai-shell .ui-field-control { color: #eaf0ff; border-color: rgba(203,218,247,0.20); background: rgba(24,36,58,0.82); }
+@media (max-width: 1023px) {
+  .ai-shell { height: calc(100dvh - 4rem); min-height: 34rem; }
+  .ai-topbar { gap: 0.65rem; }
+  .ai-topbar > .flex.w-full { padding: 0.55rem; border: 1px solid rgba(205,220,255,0.12); border-radius: 16px; background: rgba(255,255,255,0.045); }
+}
+@media (max-width: 520px) {
+  .ai-message__bubble { max-width: min(88vw, 35rem); padding: 0.75rem 0.85rem; }
+  .ai-composer { padding-inline: 0.65rem; }
+  .ai-topbar { padding-inline: 0.85rem; }
+  .ai-demo-notice { font-size: 0.69rem; line-height: 1.8; }
+}
+
+/* Frosted-glass authentication — translucent card, calm readable type, soft gradients. */
+.auth-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #202942;
+  background:
+    radial-gradient(ellipse at 14% 12%, rgba(112,99,255,0.24), transparent 34%),
+    radial-gradient(ellipse at 88% 18%, rgba(59,189,208,0.19), transparent 30%),
+    radial-gradient(ellipse at 72% 100%, rgba(255,153,126,0.18), transparent 38%),
+    linear-gradient(135deg, #e8edfb 0%, #f6f7fc 48%, #e8f4f4 100%);
+}
+.auth-shell::before, .auth-shell::after { content: ''; position: absolute; z-index: -1; pointer-events: none; border: 1px solid rgba(255,255,255,0.55); border-radius: 32% 68% 58% 42% / 43% 43% 57% 57%; box-shadow: inset 0 1px 0 rgba(255,255,255,0.42), 0 25px 65px rgba(74,83,145,0.08); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.auth-shell::before { width: min(42vw, 30rem); aspect-ratio: 1; top: -15rem; right: -9rem; transform: rotate(28deg); background: linear-gradient(145deg, rgba(129,116,255,0.15), rgba(76,190,209,0.07)); }
+.auth-shell::after { width: min(34vw, 25rem); aspect-ratio: 1; bottom: -13rem; left: -9rem; transform: rotate(-24deg); background: linear-gradient(145deg, rgba(255,255,255,0.30), rgba(255,159,132,0.11)); }
+.auth-frame { position: relative; z-index: 1; }
+.auth-brand__mark { position: relative; overflow: hidden; background: radial-gradient(circle at 25% 14%, rgba(255,255,255,0.52), transparent 42%), linear-gradient(140deg, #786bff, #4a6ce0 55%, #2f9fb4); box-shadow: 0 14px 28px rgba(88,91,191,0.24), 0 0 0 8px rgba(255,255,255,0.28), inset 0 1px 0 rgba(255,255,255,0.52); }
+.auth-brand__mark::after { content: ''; position: absolute; inset: -55% auto -55% -45%; width: 45%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.44), transparent); transform: rotate(22deg); animation: authBrandShine 6s ease-in-out infinite; }
+.auth-brand__title { color: #202943; text-shadow: 0 1px 0 rgba(255,255,255,0.55); }
+.auth-brand__subtitle { color: #64728a; }
+.auth-glass-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.78);
+  background: linear-gradient(145deg, rgba(255,255,255,0.82), rgba(255,255,255,0.55));
+  box-shadow: 0 26px 70px rgba(46,58,103,0.13), 0 7px 20px rgba(46,58,103,0.06), inset 0 1px 0 rgba(255,255,255,0.98), inset 0 -1px 0 rgba(139,153,188,0.12);
+  -webkit-backdrop-filter: blur(28px) saturate(145%);
+  backdrop-filter: blur(28px) saturate(145%);
+}
+.auth-glass-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.95), transparent); }
+.auth-card-heading h2 { color: #242f49; }
+.auth-card-heading p { color: #718099; }
+.auth-glass-card .ui-field__label { color: #34415b; }
+.auth-glass-card .ui-field-control { color: #26324b; background: rgba(255,255,255,0.65); border-color: rgba(124,139,172,0.26); box-shadow: inset 0 1px 2px rgba(48,60,98,0.035); }
+.auth-glass-card .ui-field-control:focus { background: rgba(255,255,255,0.94); }
+.auth-security-note { color: #3e5677; border: 1px solid rgba(94,147,191,0.17); background: linear-gradient(135deg, rgba(220,239,250,0.68), rgba(230,232,255,0.58)); }
+.auth-card-footer { color: #6e7c94; border-color: rgba(131,146,178,0.20); }
+.auth-card-footer a { color: #574cce; }
+.auth-footnote { color: #8490a4; }
+.auth-glass-card .ui-password-toggle { color: #66748c; border-color: rgba(119,135,169,0.22); background: rgba(255,255,255,0.76); box-shadow: 0 4px 12px rgba(42,53,92,0.08), inset 0 1px 0 #fff; }
+@keyframes authBrandShine { 0%, 62%, 100% { transform: translateX(-235%) rotate(22deg); opacity: 0; } 70% { opacity: 1; } 88% { transform: translateX(470%) rotate(22deg); opacity: 0.5; } }
+:root[data-theme='dark'] .auth-shell { color: #ecf1ff; background: radial-gradient(ellipse at 14% 12%, rgba(112,99,255,0.27), transparent 34%), radial-gradient(ellipse at 88% 18%, rgba(59,189,208,0.16), transparent 30%), linear-gradient(135deg, #11192b, #151d32 52%, #142b34); }
+:root[data-theme='dark'] .auth-brand__title { color: #f0f2ff; text-shadow: none; }
+:root[data-theme='dark'] .auth-brand__subtitle { color: #aab6cd; }
+:root[data-theme='dark'] .auth-glass-card { border-color: rgba(218,228,255,0.19); background: linear-gradient(145deg, rgba(39,51,78,0.84), rgba(23,33,55,0.78)); box-shadow: 0 26px 70px rgba(0,0,0,0.30), inset 0 1px 0 rgba(255,255,255,0.10); }
+:root[data-theme='dark'] .auth-card-heading h2, :root[data-theme='dark'] .auth-glass-card .ui-field__label { color: #edf2ff; }
+:root[data-theme='dark'] .auth-card-heading p, :root[data-theme='dark'] .auth-card-footer, :root[data-theme='dark'] .auth-footnote { color: #a5b2ca; }
+:root[data-theme='dark'] .auth-glass-card .ui-field-control { color: #f0f4ff; border-color: rgba(206,220,255,0.20); background: rgba(13,22,39,0.50); }
+:root[data-theme='dark'] .auth-security-note { color: #c6e4f2; border-color: rgba(103,173,207,0.19); background: rgba(56,105,132,0.20); }
+:root[data-theme='dark'] .auth-card-footer { border-color: rgba(208,220,248,0.14); }
+
+/* Monochrome liquid-glass light/dark switch. Notifications retain their own switch style. */
+.ui-theme-toggle-row {
+  border: 1px solid rgba(139,151,173,0.20);
+  background: linear-gradient(145deg, rgba(255,255,255,0.72), rgba(230,235,244,0.48));
+  box-shadow: 0 8px 22px rgba(45,57,87,0.055), inset 0 1px 0 rgba(255,255,255,0.88);
+}
+.ui-theme-toggle-title { color: #344052; }
+.ui-theme-toggle-description, .ui-theme-toggle-state { color: #778398; }
+.ui-theme-switch {
+  width: 76px !important;
+  min-width: 76px !important;
+  min-height: 48px !important;
+  padding: 5px !important;
+  border: 1px solid rgba(130,143,166,0.28) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(145deg, rgba(255,255,255,0.88), rgba(225,231,241,0.74)) !important;
+  box-shadow: 0 8px 18px rgba(44,55,82,0.10), inset 0 1px 0 #fff !important;
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  backdrop-filter: blur(18px) saturate(120%);
+}
+.ui-theme-switch .ui-switch__track {
+  width: 62px !important;
+  height: 34px !important;
+  border: 1px solid rgba(61,72,91,0.18) !important;
+  background: linear-gradient(145deg, #e4e8ef, #cbd2de) !important;
+  box-shadow: inset 0 2px 5px rgba(37,47,65,0.16), 0 1px 0 rgba(255,255,255,0.82) !important;
+  transition: background 260ms ease, box-shadow 260ms ease;
+}
+.ui-theme-switch.is-checked .ui-switch__track {
+  background: linear-gradient(145deg, #4c5667, #252e3d) !important;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.04) !important;
+}
+.ui-theme-switch .ui-switch__thumb {
+  top: 3px !important;
+  right: 3px !important;
+  width: 28px !important;
+  height: 28px !important;
+  color: #505a6b;
+  background: linear-gradient(145deg, #fff, #e8edf4) !important;
+  box-shadow: 0 3px 8px rgba(26,35,51,0.24), inset 0 1px 0 #fff !important;
+  transform: translateX(0);
+  transition: transform 260ms cubic-bezier(0.2,0.75,0.2,1), background 260ms ease, color 260ms ease;
+}
+.ui-theme-switch.is-unchecked .ui-switch__thumb { right: 3px !important; transform: translateX(0); }
+.ui-theme-switch.is-checked .ui-switch__thumb { right: 3px !important; transform: translateX(-28px); color: #303948; }
+.ui-theme-switch .ui-switch__glyph { display: grid; place-items: center; }
+:root[data-theme='dark'] .ui-theme-toggle-row { border-color: rgba(207,219,241,0.12); background: linear-gradient(145deg, rgba(43,54,76,0.78), rgba(28,38,57,0.72)); box-shadow: 0 8px 22px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.07); }
+:root[data-theme='dark'] .ui-theme-toggle-title { color: #e8edf7; }
+:root[data-theme='dark'] .ui-theme-toggle-description, :root[data-theme='dark'] .ui-theme-toggle-state { color: #a6b2c6; }
+:root[data-theme='dark'] .ui-theme-switch { border-color: rgba(220,230,248,0.17) !important; background: linear-gradient(145deg, rgba(62,74,97,0.88), rgba(34,45,65,0.88)) !important; box-shadow: 0 8px 18px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.10) !important; }
+:root[data-theme='dark'] .ui-theme-switch .ui-switch__track { border-color: rgba(220,230,248,0.18) !important; }
+:root[data-theme='dark'] .ui-theme-switch .ui-switch__thumb { color: #3d485b; }
+@media (prefers-reduced-motion: reduce) {
+  .auth-brand__mark::after { animation: none !important; }
+  .ui-theme-switch .ui-switch__thumb, .ui-theme-switch .ui-switch__track { transition-duration: 0.01ms !important; }
+}
+
+/* AI-specific glass controls must inherit the dark workspace palette, not the app theme. */
+.ai-shell .ui-glass-control {
+  color: var(--ai-muted);
+  border-color: rgba(205,219,255,0.12);
+  background: linear-gradient(145deg, rgba(255,255,255,0.075), rgba(255,255,255,0.035));
+  box-shadow: 0 7px 18px rgba(0,0,0,0.13), inset 0 1px 0 rgba(255,255,255,0.075);
+}
+.ai-shell .ai-history__item.is-active .ui-nav-button {
+  color: #f0efff;
+  border-color: rgba(166,155,255,0.20);
+  background: linear-gradient(135deg, rgba(117,104,220,0.17), rgba(71,119,155,0.10));
+}
+.ai-shell .ai-history__item .ui-button--glass.text-red-600,
+.ai-shell .ai-history__item .ui-button--glass.text-red-500 { color: #ff9cae; }
+.ai-shell .ai-history__item .ui-button--glass.text-red-600:hover,
+.ai-shell .ai-history__item .ui-button--glass.text-red-500:hover { color: #ffc0ca; background: rgba(190,61,91,0.18); }
+.ai-shell .text-neutral-400 { color: #8795ad !important; }
+.ai-shell .text-neutral-500 { color: #a3afc5 !important; }
+.ai-shell .text-neutral-600 { color: #bcc7d9 !important; }
+
+*{box-sizing:border-box}body{margin:0;padding:30px;background:#e9edf5;font-family:'EduMate UI',ui-sans-serif,system-ui,sans-serif;color:#202942}.preview{max-width:1540px;margin:auto}.preview-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.preview-head h1{font-size:27px;margin:0}.preview-head p{margin:5px 0 0;color:#6b778d}.preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.preview-card{min-width:0;border-radius:26px;padding:24px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 45px rgba(50,62,99,.09)}.preview-card h2{margin:0 0 8px;font-size:19px}.preview-desc{margin:0 0 18px;color:#77849a;font-size:12px;line-height:1.9}.button-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:15px 0}.sample-label{font-size:11px;color:#7a8799;margin-top:18px}.navbar-sample{height:470px;max-width:360px;display:flex;flex-direction:column;border-radius:24px;overflow:hidden}.navbar-sample .ui-navbar__header{display:flex;align-items:center;gap:12px;padding:20px}.navbar-sample .ui-navbar__brand-title{font-size:17px}.navbar-sample .ui-navbar__brand-caption{font-size:11px}.navbar-sample .nav-links{padding:10px;display:grid;gap:6px;flex:1}.navbar-sample .ui-nav-link{display:flex;align-items:center;gap:12px;padding:11px 13px;border:1px solid transparent;text-decoration:none}.navbar-sample .ui-navbar__footer{padding:13px;border-top:1px solid rgba(133,148,171,.2)}.navbar-sample .ui-navbar__account{display:flex;align-items:center;gap:10px;padding:11px}.navbar-sample .account-text{flex:1;min-width:0}.ai-sample{height:470px;display:flex;overflow:hidden;border-radius:22px;position:relative}.ai-sample .ai-history{width:195px;display:flex;flex-direction:column;padding:14px;gap:10px;border-left:1px solid var(--ai-border)}.ai-sample .ai-chat-panel{display:flex;flex:1;min-width:0;flex-direction:column}.ai-sample .ai-topbar{display:flex;align-items:center;padding:15px;gap:12px}.ai-sample .ai-topbar__title{flex:1}.ai-sample .ai-topbar h3{margin:0}.ai-sample .ai-topbar p{margin:3px 0 0}.ai-sample .ai-demo-notice{font-size:10px}.ai-sample .ai-messages{padding:16px;flex:1;display:grid;gap:15px;align-content:center}.ai-sample .ai-message{display:flex;gap:9px;align-items:flex-start}.ai-sample .ai-message--assistant{flex-direction:row-reverse}.ai-sample .ai-message__avatar{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:11px}.ai-sample .ai-message__bubble{max-width:80%;padding:11px 13px;border-radius:15px;font-size:12px;line-height:1.9}.ai-sample .ai-composer{padding:14px}.ai-sample .ai-composer__inner{display:flex;align-items:center;gap:10px;padding:7px}.ai-sample .fake-input{flex:1;padding:11px;color:#eaf0ff;font-size:12px}.ai-sample .send{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;color:#fff;background:linear-gradient(130deg,#8175ff,#4779dc)}.auth-sample{max-width:430px;margin:auto}.auth-sample .auth-brand{text-align:center;margin:15px 0 22px}.auth-sample .auth-brand__mark{width:62px;height:62px;margin:auto auto 13px;display:grid;place-items:center;border-radius:22px}.auth-sample .auth-brand__title{font-size:25px;margin:0}.auth-sample .auth-brand__subtitle{font-size:12px;margin:6px 0}.auth-sample .auth-glass-card{padding:24px;border-radius:25px}.auth-sample .field-label{font-size:12px;font-weight:bold;margin:13px 0 6px;display:block}.auth-sample .field{height:46px;padding:12px 14px;border:1px solid rgba(124,139,172,.26);background:rgba(255,255,255,.65);border-radius:13px;color:#26324b;font-size:12px}.auth-sample .auth-security-note{padding:11px;border-radius:12px;font-size:10px;line-height:1.9;margin-top:14px}.auth-sample .auth-card-footer{font-size:11px;text-align:center;padding-top:16px;margin-top:16px;border-top:1px solid rgba(131,146,178,.2)}.auth-sample .auth-footnote{text-align:center;font-size:10px}.toggle-demo{display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px;border-radius:18px;background:rgba(255,255,255,.45);border:1px solid rgba(139,151,173,.18)}.toggle-demo .ui-theme-switch{display:inline-flex!important;align-items:center;justify-content:center}.toggle-demo .ui-switch__track{position:relative;border-radius:999px}.toggle-demo .ui-switch__thumb{position:absolute}.toggle-demo .ui-switch__glyph{display:grid;place-items:center;font-size:12px}.tiny{font-size:10px;color:#77849a}
+@media(max-width:1000px){body{padding:14px}.preview-grid{grid-template-columns:1fr}.preview-card{padding:17px}}
+</style></head><body><main class="preview"><header class="preview-head"><div><h1>EduMate AI · Visual Direction Update</h1><p>پیش‌نمایش استایل‌های پیاده‌سازی‌شده در سورس واقعی</p></div><span class="tiny">Buttons · Navigation · AI Chat · Login · Theme</span></header><div class="preview-grid">
+<section class="preview-card"><h2>۱. Liquid Glass Buttons</h2><p class="preview-desc">رنگ‌های زنده با کنتراست قوی، سطح مات، انعکاس براق، لایه‌بندی و بازخورد تعاملی.</p><div class="button-row"><button class="ui-button ui-button--primary ui-button--md"><span class="ui-button__content">شروع یادگیری ✦</span></button><button class="ui-button ui-button--glass ui-button--md"><span class="ui-button__content">دکمه شیشه‌ای</span></button><button class="ui-button ui-button--secondary ui-button--md"><span class="ui-button__content">ثانویه</span></button><button class="ui-button ui-button--outline ui-button--md"><span class="ui-button__content">خطی</span></button><button class="ui-button ui-button--danger ui-button--md"><span class="ui-button__content">حذف</span></button></div><p class="sample-label">Toggle switch — monochrome liquid glass</p><div class="toggle-demo"><div><b style="display:block;font-size:13px">حالت شب و روز</b><span class="tiny">تغییر سریع ظاهر برنامه</span></div><button class="ui-switch ui-theme-switch is-checked" role="switch" aria-checked="true" style="width:76px;min-height:48px;padding:5px;border-radius:99px"><span class="ui-switch__track" style="display:block;width:62px;height:34px"><span class="ui-switch__thumb" style="top:3px;right:3px;width:28px;height:28px;display:grid;place-items:center;transform:translateX(-28px)"><span class="ui-switch__glyph">☾</span></span></span></button></div><p class="sample-label">States: Hover · Pressed · Focus · Disabled · Loading</p><div class="button-row"><button class="ui-button ui-button--primary ui-button--sm"><span class="ui-button__content">ذخیره</span></button><button class="ui-button ui-button--glass ui-button--icon" aria-label="افزودن"><span class="ui-button__content">＋</span></button><button class="ui-button ui-button--glass ui-button--md" disabled><span class="ui-button__content">غیرفعال</span></button><button class="ui-button ui-button--primary ui-button--md" aria-busy="true"><span class="ui-button__content">در حال پردازش</span></button></div></section>
+<section class="preview-card"><h2>۲. Frosted Navigation</h2><p class="preview-desc">ناوبار عمودی با رنگ‌های خنثی و گرادیان‌های ملایم، لایهٔ مات، فاصله‌گذاری منظم و مسیر فعال واضح.</p><div class="ui-navbar ui-navbar--sidebar navbar-sample"><div class="ui-navbar__header"><span class="ui-navbar__brand-mark" style="width:44px;height:44px;display:grid;place-items:center;border-radius:15px">✧</span><div><b class="ui-navbar__brand-title">EduMate AI</b><div class="ui-navbar__brand-caption">همراه هوشمند یادگیری</div></div></div><nav class="nav-links"><a class="ui-nav-link" href="#">▦　داشبورد</a><a class="ui-nav-link" href="#">☷　تکالیف</a><a class="ui-nav-link" aria-current="page" href="#">▤　برنامه‌ریزی</a><a class="ui-nav-link" href="#">✧　دستیار هوشمند</a><a class="ui-nav-link" href="#">▧　درس‌ها</a><a class="ui-nav-link" href="#">⚙　تنظیمات</a></nav><div class="ui-navbar__footer"><div class="ui-navbar__account"><span class="ui-navbar__avatar" style="width:39px;height:39px;display:grid;place-items:center">د</span><div class="account-text"><b class="ui-navbar__account-name" style="display:block;font-size:12px">دانشجوی نمونه</b><small class="ui-navbar__account-meta">حساب محلی</small></div><span>⋯</span></div></div></div></section>
+<section class="preview-card"><h2>۳. AI Chat — Dark Liquid Glass</h2><p class="preview-desc">پس‌زمینهٔ تیره با هالهٔ رنگی ملایم، پیام‌های لایه‌ای، لبه‌های نورانی و محفظهٔ شیشه‌ای ورودی.</p><div class="ai-shell ai-sample"><aside class="ai-history"><button class="ui-button ui-button--primary ui-button--md"><span class="ui-button__content">＋ گفتگوی جدید</span></button><p class="tiny" style="color:#8f9db5">گفتگوهای قبلی</p><div class="ai-history__item is-active" style="padding:9px;border-radius:12px;font-size:11px">◉　معادله‌های درجه دوم</div><div class="ai-history__item" style="padding:9px;border-radius:12px;font-size:11px">◉　خلاصه فصل فیزیک</div></aside><section class="ai-chat-panel"><header class="ai-topbar"><span class="ai-topbar__mark" style="width:40px;height:40px;display:grid;place-items:center">✧</span><div class="ai-topbar__title"><h3>دستیار هوشمند</h3><p style="font-size:10px">۲ پیام در این گفتگو</p></div><span class="ai-demo-badge" style="font-size:10px;padding:5px 9px;border-radius:99px">نسخه نمایشی</span></header><div class="ai-demo-notice">این دستیار فعلاً از پاسخ‌های نمونه استفاده می‌کند و هنوز به مدل واقعی متصل نیست.</div><div class="ai-messages"><div class="ai-message ai-message--user"><span class="ai-message__avatar ai-message__avatar--user">●</span><div class="ai-message__bubble ai-message__bubble--user">مفهوم معادله را ساده و با یک مثال توضیح بده.</div></div><div class="ai-message ai-message--assistant"><span class="ai-message__avatar ai-message__avatar--assistant">✧</span><div class="ai-message__bubble ai-message__bubble--assistant">معادله یک تساوی است که در آن مقدار ناشناخته‌ای مثل x داریم. هدف این است که مقدار آن را پیدا کنیم. برای نمونه: x + ۳ = ۷، پس x برابر ۴ است.</div></div></div><form class="ai-composer"><div class="ai-composer__inner"><div class="fake-input">پیام خود را بنویسید...</div><span class="send">➤</span></div><div class="ai-composer__hint" style="text-align:center;margin-top:8px">Enter برای ارسال · پاسخ‌ها در این نسخه نمونه هستند</div></form></section></div></section>
+<section class="preview-card"><h2>۴. Glassmorphism Login</h2><p class="preview-desc">کارت شیشه‌ای شفاف، تایپوگرافی آرام، گرادیان نرم، فرم خوانا و پس‌زمینهٔ هندسی چندلایه.</p><div class="auth-shell auth-sample" style="border-radius:22px;padding:18px"><header class="auth-brand"><span class="auth-brand__mark">✧</span><h2 class="auth-brand__title">EduMate AI</h2><p class="auth-brand__subtitle">همراه منظم شما برای برنامه‌ریزی و یادگیری</p></header><div class="auth-glass-card"><h3 style="font-size:17px;margin:0 0 4px;color:#242f49">ورود به برنامه</h3><p style="font-size:11px;color:#718099;margin:0 0 13px">اطلاعات حساب خود را وارد کنید.</p><label class="field-label">ایمیل</label><div class="field">name@example.com</div><label class="field-label">رمز عبور</label><div class="field">••••••••••••</div><div class="auth-security-note">✧ حساب‌ها فقط روی همین مرورگر ذخیره می‌شوند. از رمزهای مهم یا تکراری استفاده نکنید.</div><button class="ui-button ui-button--primary ui-button--lg" style="width:100%;margin-top:16px"><span class="ui-button__content">ورود به EduMate</span></button><div class="auth-card-footer">حساب ندارید؟ <b>ثبت‌نام محلی</b></div></div><p class="auth-footnote">فضای شخصی یادگیری شما</p></div></section>
+</div><p class="tiny" style="margin-top:20px;text-align:center">Visual preview from the shipped source CSS · component gallery, not a live React session</p></main></body></html>

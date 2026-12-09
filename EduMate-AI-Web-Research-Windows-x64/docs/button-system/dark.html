@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduMate AI — Button Design System</title>
+<link rel="stylesheet" href="button-showcase.css">
+<style>
+:root { font-family: 'EduMate UI', ui-sans-serif, system-ui, sans-serif; }
+body { padding: 48px; background-image: radial-gradient(ellipse at 12% 2%, rgba(108,96,238,.18), transparent 34%),radial-gradient(ellipse at 92% 20%,rgba(66,181,184,.14),transparent 30%),linear-gradient(145deg,#f9faff,#edf0f9); }
+.demo-wrap { max-width: 1380px; margin: auto; }
+.demo-header { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:28px; }
+.demo-eyebrow { color:var(--app-primary);font-size:12px;font-weight:800;letter-spacing:.08em }
+.demo-title { margin:4px 0 0;font-size:30px;font-weight:900;letter-spacing:-.03em }
+.demo-subtitle { margin:8px 0 0;color:var(--app-text-muted);font-size:14px }
+.demo-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px }
+.demo-panel { position:relative;overflow:hidden;padding:24px;border:1px solid var(--glass-border);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.57));box-shadow:0 12px 35px rgba(37,45,80,.075),inset 0 1px 0 rgba(255,255,255,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px) }
+.demo-panel h2 { margin:0 0 6px;font-size:17px;font-weight:850 }
+.demo-panel p { margin:0 0 18px;font-size:12px;color:var(--app-text-muted) }
+.demo-row { display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:12px 0 }
+.demo-label { min-width:90px;color:var(--app-text-muted);font-size:11px;font-weight:750 }
+.demo-wide { grid-column:1/-1 }
+.demo-state { display:flex;flex-direction:column;align-items:center;gap:8px;min-width:110px }
+.demo-state small {font-size:10px;color:var(--app-text-muted)}
+.demo-hover { transform:translateY(-2px);box-shadow:0 12px 28px rgba(62,70,130,.15),inset 0 1px 0 rgba(255,255,255,.9);border-color:color-mix(in srgb,var(--app-primary) 34%,var(--glass-border)) }
+.demo-focus { outline:2px solid var(--app-primary)!important;outline-offset:3px;box-shadow:0 0 0 2px var(--app-surface),0 0 0 5px color-mix(in srgb,var(--app-primary) 72%,transparent),var(--shadow-button)!important }
+.demo-disabled { opacity:.56;filter:saturate(.55);cursor:not-allowed;box-shadow:none }
+.demo-press { transform:scale(.985) }
+.demo-feature { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px }
+.demo-feature button { min-height:112px }
+:root[data-theme='dark'] .demo-panel { background:linear-gradient(145deg,rgba(28,38,64,.88),rgba(20,29,49,.72)); border-color:rgba(213,221,255,.17); box-shadow:0 12px 35px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.10); }
+:root[data-theme='dark'] .demo-dot { background:rgba(164,155,255,.16); }
+.demo-bottom a { color:var(--app-primary);font-weight:700;text-decoration:underline;text-underline-offset:3px }
+.demo-dot { width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--app-primary-soft);color:var(--app-primary);font-size:20px }
+.demo-bottom { margin-top:18px;color:var(--app-text-subtle);font-size:10px;text-align:center }
+.demo-toolbar { display:flex;gap:8px;align-items:center }
+.demo-switch {display:flex;align-items:center;gap:10px;color:var(--app-text-muted);font-size:12px}
+.demo-icon {font-size:18px;line-height:1}
+@media(max-width:900px){body{padding:24px}.demo-grid{grid-template-columns:1fr}.demo-wide{grid-column:auto}}
+@media(max-width:600px){body{padding:14px}.demo-header{align-items:flex-start;flex-direction:column}.demo-title{font-size:23px}.demo-feature{grid-template-columns:1fr 1fr}.demo-panel{padding:17px}.demo-label{width:100%}}
+</style>
+</head>
+<body>
+<div class="demo-wrap">
+<header class="demo-header">
+  <div><div class="demo-eyebrow">EDUMATE AI · UI COMPONENT LIBRARY</div><h1 class="demo-title">سیستم دکمه‌های شیشه‌ای</h1><p class="demo-subtitle">نسخهٔ واقعی CSS پروژه · حالت تاریک · تعامل‌های Hover / Press / Focus / Disabled / Loading</p></div>
+  <div class="demo-toolbar"><button class="ui-button ui-button--glass ui-button--sm"><span class="ui-button__content">نمونهٔ زنده</span></button><button class="ui-button ui-button--primary ui-button--icon" aria-label="اعلان‌ها"><span class="ui-button__content demo-icon">♧</span></button></div>
+</header>
+<div class="demo-grid">
+<section class="demo-panel"><h2>۱. انواع اصلی</h2><p>Primary · Glass · Secondary · Outline · Ghost · Danger</p>
+<div class="demo-row"><button class="ui-button ui-button--primary ui-button--md"><span class="ui-button__content">ذخیره تغییرات</span></button><button class="ui-button ui-button--glass ui-button--md"><span class="ui-button__content">دکمه شیشه‌ای</span></button></div>
+<div class="demo-row"><button class="ui-button ui-button--secondary ui-button--md"><span class="ui-button__content">ثانویه</span></button><button class="ui-button ui-button--outline ui-button--md"><span class="ui-button__content">خط‌دار</span></button><button class="ui-button ui-button--ghost ui-button--md"><span class="ui-button__content">متنی</span></button><button class="ui-button ui-button--danger ui-button--md"><span class="ui-button__content">حذف</span></button></div><div class="demo-row"><button class="ui-button ui-button--primary ui-button--md" aria-busy="true" disabled><svg class="ui-button__spinner" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" opacity=".25"/><path fill="currentColor" opacity=".9" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg><span class="ui-button__content">در حال ذخیره</span></button><span style="font-size:11px;color:var(--app-text-muted)">حالت Loading / Progress</span></div></section>
+<section class="demo-panel"><h2>۲. حالت‌های تعاملی</h2><p>حالت‌ها مستقل، قابل‌تشخیص و همراه با فوکوس صفحه‌کلید</p>
+<div class="demo-row">
+<div class="demo-state"><button class="ui-button ui-button--glass ui-button--md"><span class="ui-button__content">عادی</span></button><small>Default</small></div>
+<div class="demo-state"><button class="ui-button ui-button--glass ui-button--md demo-hover"><span class="ui-button__content">هاور</span></button><small>Hover</small></div>
+<div class="demo-state"><button class="ui-button ui-button--glass ui-button--md demo-press"><span class="ui-button__content">فشرده</span></button><small>Pressed</small></div>
+<div class="demo-state"><button class="ui-button ui-button--glass ui-button--md demo-focus"><span class="ui-button__content">فوکوس</span></button><small>Focus</small></div>
+<div class="demo-state"><button disabled class="ui-button ui-button--glass ui-button--md demo-disabled"><span class="ui-button__content">غیرفعال</span></button><small>Disabled</small></div>
+</div></section>
+<section class="demo-panel"><h2>۳. اندازه‌ها و آیکون‌ها</h2><p>ارتفاع‌های سازگار با دسکتاپ و هدف لمس در موبایل</p>
+<div class="demo-row"><button class="ui-button ui-button--primary ui-button--sm"><span class="ui-button__content">کوچک</span></button><button class="ui-button ui-button--primary ui-button--md"><span class="ui-button__content">متوسط</span></button><button class="ui-button ui-button--primary ui-button--lg"><span class="ui-button__content">بزرگ</span></button></div>
+<div class="demo-row"><button class="ui-button ui-button--glass ui-button--icon" aria-label="افزودن"><span class="ui-button__content demo-icon">＋</span></button><button class="ui-button ui-button--glass ui-button--icon" aria-label="ویرایش"><span class="ui-button__content demo-icon">✎</span></button><button class="ui-button ui-button--glass ui-button--icon" aria-label="حذف"><span class="ui-button__content demo-icon">⌫</span></button><button class="ui-button ui-button--glass ui-button--icon" aria-label="بستن"><span class="ui-button__content demo-icon">×</span></button></div></section>
+<section class="demo-panel"><h2>۴. انتخاب‌گرهای شیشه‌ای</h2><p>برای تب‌ها، تقویم، گزینه‌های آزمون و انتخاب حالت</p>
+<div class="ui-segmented-control"><button class="ui-segmented-button" aria-pressed="false">روزانه</button><button class="ui-segmented-button" aria-pressed="true">هفتگی</button><button class="ui-segmented-button" aria-pressed="false">ماهانه</button></div>
+<div class="demo-row"><button class="ui-glass-control ui-choice-button" aria-pressed="false">◯ گزینهٔ اول</button><button class="ui-glass-control ui-choice-button" aria-pressed="true">✓ گزینهٔ انتخاب‌شده</button></div></section>
+<section class="demo-panel demo-wide"><h2>۵. دکمه‌های محتوایی برنامه</h2><p>همان سطح‌های شیشه‌ای که در میان‌برهای داشبورد، فهرست گفتگو، تنظیمات، اعلان‌ها و تکالیف استفاده شده‌اند</p>
+<div class="demo-feature">
+<button class="ui-glass-control ui-glass-tile"><span class="demo-dot">▤</span><span>افزودن تکلیف</span></button>
+<button class="ui-glass-control ui-glass-tile"><span class="demo-dot">◷</span><span>برنامه‌ریزی</span></button>
+<button class="ui-glass-control ui-glass-tile"><span class="demo-dot">✧</span><span>دستیار هوشمند</span></button>
+</div></section>
+</div>
+<p class="demo-bottom">نمایش مستقل از CSS واقعی پروژه · منابع الهام: <a href="https://dribbble.com/shots/23129994-Glassy-button">Glassy Button</a> · <a href="https://dribbble.com/shots/26811892-Liquid-Glass-Buttons-Hover-Effect">Liquid Glass Hover</a> · <a href="https://dribbble.com/shots/23194086-UI-Buttons-Glassmorphism">Glassmorphism Buttons</a>. این صفحه نمونهٔ سیستم دکمه‌هاست، نه اسکرین‌شات اجرای کامل برنامه.</p>
+</div>
+</body></html>
